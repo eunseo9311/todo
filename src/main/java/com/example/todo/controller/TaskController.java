@@ -4,6 +4,7 @@ import com.example.todo.dto.TaskCreateRequest;
 import com.example.todo.dto.TaskResponse;
 import com.example.todo.service.TaskService;
 import java.util.List;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -24,7 +25,7 @@ public class TaskController {
     }
 
     @PostMapping
-    public TaskResponse create(@RequestBody TaskCreateRequest request) {
+    public TaskResponse create(@Valid @RequestBody TaskCreateRequest request) {
         return taskService.create(request);
     }
 
